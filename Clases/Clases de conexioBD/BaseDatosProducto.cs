@@ -79,7 +79,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
             return lector.Read() ? LeerProducto(lector) : null;
         }
 
-        // Busca productos cuyo nombre contenga el texto recibido.
+        // Busca productos cuyo nombre o código contenga el texto recibido.
         public List<Producto> BuscarPorNombre(string nombre, bool soloActivos = false)
         {
             ArgumentNullException.ThrowIfNull(nombre);
@@ -88,14 +88,14 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
                        p.Codigo, p.Nombre, p.PrecioCosto, p.PrecioVenta, p.Existencias, p.Estado
                 FROM dbo.Productos AS p
                 INNER JOIN dbo.Categorias AS c ON c.IdCategoria = p.IdCategoria
-                WHERE p.Nombre LIKE @Nombre
+                WHERE (p.Nombre LIKE @Nombre OR p.Codigo LIKE @Nombre)
                   AND (@SoloActivos = 0 OR p.Estado = 1)
                 ORDER BY p.Nombre;";
 
             List<Producto> productos = new List<Producto>();
             using SqlConnection conexion = _conexionBD.ObtenerConexion();
             using SqlCommand comando = new SqlCommand(consulta, conexion);
-            comando.Parameters.Add("@Nombre", SqlDbType.NVarChar, 102).Value = $"%{nombre}%";
+            comando.Parameters.Add("@Nombre", SqlDbType.NVarChar, 132).Value = $"%{nombre}%";
             comando.Parameters.Add("@SoloActivos", SqlDbType.Bit).Value = soloActivos;
             conexion.Open();
             using SqlDataReader lector = comando.ExecuteReader();

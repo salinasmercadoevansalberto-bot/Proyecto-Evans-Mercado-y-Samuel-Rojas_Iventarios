@@ -48,9 +48,9 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label10 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
             SuspendLayout();
-            // 
+            //
             // label1
-            // 
+            //
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = SystemColors.ControlLightLight;
@@ -59,9 +59,9 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label1.Size = new Size(383, 35);
             label1.TabIndex = 1;
             label1.Text = "Administracion de Productos";
-            // 
+            //
             // label2
-            // 
+            //
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = SystemColors.ControlLightLight;
@@ -190,6 +190,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnGuardar.TabIndex = 15;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = false;
+            btnGuardar.Click += btnGuardar_Click;
             // 
             // btnModificar
             // 
@@ -201,6 +202,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnModificar.TabIndex = 16;
             btnModificar.Text = "Modificar";
             btnModificar.UseVisualStyleBackColor = false;
+            btnModificar.Click += btnModificar_Click;
             // 
             // btnEliminar
             // 
@@ -212,6 +214,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnEliminar.TabIndex = 17;
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = false;
+            btnEliminar.Click += btnEliminar_Click;
             // 
             // btnLimpiar
             // 
@@ -223,6 +226,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnLimpiar.TabIndex = 18;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = false;
+            btnLimpiar.Click += btnLimpiar_Click;
             // 
             // label9
             // 
@@ -241,6 +245,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             txtBuscar.Name = "txtBuscar";
             txtBuscar.Size = new Size(281, 27);
             txtBuscar.TabIndex = 20;
+            txtBuscar.TextChanged += txtBuscar_TextChanged;
             // 
             // dgvProductos
             // 
@@ -251,6 +256,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             dgvProductos.RowHeadersWidth = 51;
             dgvProductos.Size = new Size(797, 84);
             dgvProductos.TabIndex = 21;
+            dgvProductos.CellClick += dgvProductos_CellClick;
             // 
             // Codigo
             // 
@@ -346,6 +352,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmProductos";
             Text = "Productos";
+            Load += FrmProductos_Load;
             ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
             ResumeLayout(false);
             PerformLayout();
