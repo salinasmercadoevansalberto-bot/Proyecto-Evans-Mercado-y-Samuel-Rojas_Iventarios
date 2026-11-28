@@ -166,7 +166,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             // 
             btnLimpiar.BackColor = Color.RoyalBlue;
             btnLimpiar.ForeColor = SystemColors.ControlLightLight;
-            btnLimpiar.Location = new Point(32, 617);
+            btnLimpiar.Location = new Point(32, 673);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(131, 48);
             btnLimpiar.TabIndex = 22;
@@ -177,7 +177,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             // 
             btnEliminar.BackColor = Color.RoyalBlue;
             btnEliminar.ForeColor = SystemColors.ControlLightLight;
-            btnEliminar.Location = new Point(330, 547);
+            btnEliminar.Location = new Point(467, 617);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(131, 48);
             btnEliminar.TabIndex = 21;
@@ -188,7 +188,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             // 
             btnModificar.BackColor = Color.RoyalBlue;
             btnModificar.ForeColor = SystemColors.ControlLightLight;
-            btnModificar.Location = new Point(182, 547);
+            btnModificar.Location = new Point(237, 617);
             btnModificar.Name = "btnModificar";
             btnModificar.Size = new Size(131, 48);
             btnModificar.TabIndex = 20;
@@ -199,7 +199,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             // 
             btnGuardar.BackColor = Color.RoyalBlue;
             btnGuardar.ForeColor = SystemColors.ControlLightLight;
-            btnGuardar.Location = new Point(32, 547);
+            btnGuardar.Location = new Point(32, 574);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(131, 48);
             btnGuardar.TabIndex = 19;
@@ -210,7 +210,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             // 
             dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvClientes.Columns.AddRange(new DataGridViewColumn[] { Nombre, Cedula, Telefono, CorreoElectronico, Direccion });
-            dgvClientes.Location = new Point(32, 760);
+            dgvClientes.Location = new Point(32, 827);
             dgvClientes.Name = "dgvClientes";
             dgvClientes.RowHeadersWidth = 51;
             dgvClientes.Size = new Size(745, 87);
@@ -253,7 +253,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             // 
             // txtBuscar
             // 
-            txtBuscar.Location = new Point(32, 716);
+            txtBuscar.Location = new Point(32, 779);
             txtBuscar.Name = "txtBuscar";
             txtBuscar.Size = new Size(281, 27);
             txtBuscar.TabIndex = 24;
@@ -263,7 +263,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label9.AutoSize = true;
             label9.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.ForeColor = SystemColors.ControlLightLight;
-            label9.Location = new Point(32, 678);
+            label9.Location = new Point(32, 739);
             label9.Name = "label9";
             label9.Size = new Size(217, 26);
             label9.TabIndex = 23;
@@ -299,7 +299,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonShadow;
-            ClientSize = new Size(863, 859);
+            ClientSize = new Size(863, 1040);
             Controls.Add(label10);
             Controls.Add(btnRetroceder);
             Controls.Add(dgvClientes);

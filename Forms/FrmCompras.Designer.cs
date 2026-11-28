@@ -19,7 +19,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
         {
             label2 = new Label();
             label1 = new Label();
-            txtNombre = new TextBox();
             label3 = new Label();
             txtCompra = new TextBox();
             label4 = new Label();
@@ -44,6 +43,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnQuitarProducto = new Button();
             label10 = new Label();
             btnRetroceder = new Button();
+            cmbNombreProovedor = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvDetalleCompra).BeginInit();
             SuspendLayout();
             // 
@@ -68,13 +68,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label1.Size = new Size(283, 35);
             label1.TabIndex = 25;
             label1.Text = "Registro de Compras";
-            // 
-            // txtNombre
-            // 
-            txtNombre.Location = new Point(12, 134);
-            txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(368, 27);
-            txtNombre.TabIndex = 28;
             // 
             // label3
             // 
@@ -304,12 +297,21 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnRetroceder.UseVisualStyleBackColor = true;
             btnRetroceder.Click += btnRetroceder_Click;
             // 
+            // cmbNombreProovedor
+            // 
+            cmbNombreProovedor.FormattingEnabled = true;
+            cmbNombreProovedor.Location = new Point(13, 124);
+            cmbNombreProovedor.Name = "cmbNombreProovedor";
+            cmbNombreProovedor.Size = new Size(367, 28);
+            cmbNombreProovedor.TabIndex = 50;
+            // 
             // FrmCompras
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonShadow;
             ClientSize = new Size(1161, 808);
+            Controls.Add(cmbNombreProovedor);
             Controls.Add(label10);
             Controls.Add(btnRetroceder);
             Controls.Add(btnCancelar);
@@ -328,7 +330,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Controls.Add(label5);
             Controls.Add(txtCompra);
             Controls.Add(label4);
-            Controls.Add(txtNombre);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -345,7 +346,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
 
         private Label label2;
         private Label label1;
-        private TextBox txtNombre;
         private Label label3;
         private TextBox txtCompra;
         private Label label4;
@@ -370,5 +370,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
         private Button btnQuitarProducto;
         private Label label10;
         private Button btnRetroceder;
+        private ComboBox cmbNombreProovedor;
     }
 }
