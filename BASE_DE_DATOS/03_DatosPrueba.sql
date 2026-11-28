@@ -45,22 +45,22 @@ BEGIN TRY
     -- 3. CLIENTES
     -- =========================================
     INSERT INTO dbo.Clientes
-        (Codigo, Nombre, Cedula, Telefono, Correo, Direccion, Estado)
+        (Nombre, Cedula, Telefono, Correo, Direccion, Estado)
     VALUES
-        ('CLI-ANA-001', 'Ana Rodriguez', '101110111', '8888-1111',
+        ('Ana Rodriguez', '101110111', '8888-1111',
          'ana@example.com', 'San Jose', 1),
-        ('CLI-CAR-002', 'Carlos Mendez', '202220222', '8888-2222',
+        ('Carlos Mendez', '202220222', '8888-2222',
          'carlos@example.com', 'Perez Zeledon', 1);
 
     -- =========================================
     -- 4. PROVEEDORES
     -- =========================================
     INSERT INTO dbo.Proveedores
-        (Codigo, Nombre, Telefono, Correo, Direccion, Estado)
+        (Nombre, Cedula, Telefono, Correo, Direccion, Estado)
     VALUES
-        ('PRO-DIS-001', 'Distribuidora Central', '2222-1111',
+        ('Distribuidora Central', '310100111', '2222-1111',
          'central@example.com', 'San Jose', 1),
-        ('PRO-COM-002', 'Comercial La Economica', '2222-2222',
+        ('Comercial La Economica', '310200222', '2222-2222',
          'economica@example.com', 'Cartago', 1);
 
     -- =========================================

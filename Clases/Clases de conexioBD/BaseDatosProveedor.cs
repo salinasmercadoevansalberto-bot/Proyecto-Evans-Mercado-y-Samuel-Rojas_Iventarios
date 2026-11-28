@@ -26,9 +26,9 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
             ArgumentNullException.ThrowIfNull(proveedor);
 
             const string consulta = @"
-                INSERT INTO dbo.Proveedores (Codigo, Nombre, Telefono, Correo, Direccion, Estado)
+                INSERT INTO dbo.Proveedores (Nombre, Cedula, Telefono, Correo, Direccion, Estado)
                 OUTPUT INSERTED.IdProveedor
-                VALUES (@Codigo, @Nombre, @Telefono, @Correo, @Direccion, @Estado);";
+                VALUES (@Nombre, @Cedula, @Telefono, @Correo, @Direccion, @Estado);";
 
             using SqlConnection conexion = _conexionBD.ObtenerConexion();
             using SqlCommand comando = new SqlCommand(consulta, conexion);
@@ -44,7 +44,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
         public List<Proveedor> Listar(bool soloActivos = false)
         {
             const string consulta = @"
-                SELECT IdProveedor, Codigo, Nombre, Telefono, Correo, Direccion, Estado
+                SELECT IdProveedor, Nombre, Cedula, Telefono, Correo, Direccion, Estado
                 FROM dbo.Proveedores
                 WHERE @SoloActivos = 0 OR Estado = 1
                 ORDER BY Nombre;";
@@ -68,7 +68,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
         public Proveedor? ObtenerPorId(int idProveedor)
         {
             const string consulta = @"
-                SELECT IdProveedor, Codigo, Nombre, Telefono, Correo, Direccion, Estado
+                SELECT IdProveedor, Nombre, Cedula, Telefono, Correo, Direccion, Estado
                 FROM dbo.Proveedores
                 WHERE IdProveedor = @IdProveedor;";
 
@@ -87,7 +87,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
             ArgumentNullException.ThrowIfNull(nombre);
 
             const string consulta = @"
-                SELECT IdProveedor, Codigo, Nombre, Telefono, Correo, Direccion, Estado
+                SELECT IdProveedor, Nombre, Cedula, Telefono, Correo, Direccion, Estado
                 FROM dbo.Proveedores
                 WHERE Nombre LIKE @Nombre
                 ORDER BY Nombre;";
@@ -107,18 +107,18 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
             return proveedores;
         }
 
-        // Busca un proveedor por su código propio.
-        public Proveedor? ObtenerPorCodigo(string codigo)
+        // Busca un proveedor por su cédula.
+        public Proveedor? ObtenerPorCedula(string cedula)
         {
-            ArgumentNullException.ThrowIfNull(codigo);
+            ArgumentNullException.ThrowIfNull(cedula);
             const string consulta = @"
-                SELECT IdProveedor, Codigo, Nombre, Telefono, Correo, Direccion, Estado
+                SELECT IdProveedor, Nombre, Cedula, Telefono, Correo, Direccion, Estado
                 FROM dbo.Proveedores
-                WHERE Codigo = @Codigo;";
+                WHERE Cedula = @Cedula;";
 
             using SqlConnection conexion = _conexionBD.ObtenerConexion();
             using SqlCommand comando = new SqlCommand(consulta, conexion);
-            comando.Parameters.Add("@Codigo", SqlDbType.NVarChar, 30).Value = codigo;
+            comando.Parameters.Add("@Cedula", SqlDbType.NVarChar, 30).Value = cedula;
             conexion.Open();
             using SqlDataReader lector = comando.ExecuteReader();
             return lector.Read() ? LeerProveedor(lector) : null;
@@ -131,8 +131,8 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
 
             const string consulta = @"
                 UPDATE dbo.Proveedores
-                SET Codigo = @Codigo,
-                    Nombre = @Nombre,
+                SET Nombre = @Nombre,
+                    Cedula = @Cedula,
                     Telefono = @Telefono,
                     Correo = @Correo,
                     Direccion = @Direccion,
@@ -163,8 +163,8 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
         // Agrega al comando los datos del proveedor.
         private static void AgregarParametrosProveedor(SqlCommand comando, Proveedor proveedor)
         {
-            comando.Parameters.Add("@Codigo", SqlDbType.NVarChar, 30).Value = proveedor.Codigo;
             comando.Parameters.Add("@Nombre", SqlDbType.NVarChar, 100).Value = proveedor.Nombre;
+            comando.Parameters.Add("@Cedula", SqlDbType.NVarChar, 30).Value = (object?)proveedor.Cedula ?? DBNull.Value;
             comando.Parameters.Add("@Telefono", SqlDbType.NVarChar, 20).Value = (object?)proveedor.Telefono ?? DBNull.Value;
             comando.Parameters.Add("@Correo", SqlDbType.NVarChar, 100).Value = (object?)proveedor.Correo ?? DBNull.Value;
             comando.Parameters.Add("@Direccion", SqlDbType.NVarChar, 200).Value = (object?)proveedor.Direccion ?? DBNull.Value;
@@ -198,7 +198,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
                 LeerTextoNullable(lector, "Correo"),
                 LeerTextoNullable(lector, "Direccion"),
                 lector.GetBoolean(lector.GetOrdinal("Estado")),
-                lector.GetString(lector.GetOrdinal("Codigo")));
+                LeerTextoNullable(lector, "Cedula"));
         }
 
         // Devuelve null si la columna de texto contiene SQL NULL.
