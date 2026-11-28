@@ -30,5 +30,10 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
         {
             ErrorProvider_Metodos.MostrarErrorNombre(errorProvider1, txtNombre);
         }
+
+        private void FrmClientes_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

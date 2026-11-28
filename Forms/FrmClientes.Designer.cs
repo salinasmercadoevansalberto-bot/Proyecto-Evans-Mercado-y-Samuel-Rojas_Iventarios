@@ -299,7 +299,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonShadow;
-            ClientSize = new Size(863, 1040);
+            ClientSize = new Size(896, 1040);
             Controls.Add(label10);
             Controls.Add(btnRetroceder);
             Controls.Add(dgvClientes);
@@ -324,6 +324,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmClientes";
             Text = "Clientes";
+            Load += FrmClientes_Load;
             ((System.ComponentModel.ISupportInitialize)dgvClientes).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
