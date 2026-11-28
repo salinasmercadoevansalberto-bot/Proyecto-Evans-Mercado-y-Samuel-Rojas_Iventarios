@@ -4,11 +4,11 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios.Clases
 {
     public class ConexionBD
     {
-        private const string CadenaConexion =
-            @"Server=Evans-PC\SQLEXPRESS;
-              Initial Catalog=SistemaInventarioVentas;
-              Integrated Security=True;
-              TrustServerCertificate=True;";
+        private readonly string CadenaConexion =
+         $@"Server={Environment.MachineName}\SQLEXPRESS;
+               Initial Catalog=SistemaInventarioVentas;
+               Integrated Security=True;
+               TrustServerCertificate=True;";
 
         // Crea una conexión nueva a la base de datos.
         public SqlConnection ObtenerConexion()
