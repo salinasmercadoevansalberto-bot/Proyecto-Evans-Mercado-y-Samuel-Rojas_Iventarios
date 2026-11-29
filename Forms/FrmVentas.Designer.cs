@@ -27,7 +27,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label6 = new Label();
             cmbProducto = new ComboBox();
             label7 = new Label();
-            txtCantidad = new TextBox();
             txtPrecioVenta = new TextBox();
             label8 = new Label();
             btnAgregarProducto = new Button();
@@ -44,7 +43,9 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnQuitarProducto = new Button();
             label10 = new Label();
             btnRetroceder = new Button();
+            nudStockVenta = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)dgvDetalleVenta).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudStockVenta).BeginInit();
             SuspendLayout();
             // 
             // label3
@@ -146,13 +147,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label7.Size = new Size(106, 26);
             label7.TabIndex = 41;
             label7.Text = "Cantidad:";
-            // 
-            // txtCantidad
-            // 
-            txtCantidad.Location = new Point(14, 418);
-            txtCantidad.Name = "txtCantidad";
-            txtCantidad.Size = new Size(106, 27);
-            txtCantidad.TabIndex = 42;
             // 
             // txtPrecioVenta
             // 
@@ -304,12 +298,20 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             btnRetroceder.UseVisualStyleBackColor = true;
             btnRetroceder.Click += btnRetroceder_Click;
             // 
+            // nudStockVenta
+            // 
+            nudStockVenta.Location = new Point(14, 418);
+            nudStockVenta.Name = "nudStockVenta";
+            nudStockVenta.Size = new Size(128, 27);
+            nudStockVenta.TabIndex = 54;
+            // 
             // FrmVentas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonShadow;
             ClientSize = new Size(765, 760);
+            Controls.Add(nudStockVenta);
             Controls.Add(label10);
             Controls.Add(btnRetroceder);
             Controls.Add(btnCancelar);
@@ -321,7 +323,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Controls.Add(btnAgregarProducto);
             Controls.Add(txtPrecioVenta);
             Controls.Add(label8);
-            Controls.Add(txtCantidad);
             Controls.Add(label7);
             Controls.Add(cmbProducto);
             Controls.Add(label6);
@@ -335,7 +336,9 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmVentas";
             Text = "Ventas";
+            Load += FrmVentas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvDetalleVenta).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudStockVenta).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -353,7 +356,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
         private Label label6;
         private ComboBox cmbProducto;
         private Label label7;
-        private TextBox txtCantidad;
         private TextBox txtPrecioVenta;
         private Label label8;
         private Button btnAgregarProducto;
@@ -370,5 +372,6 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
         private Button btnQuitarProducto;
         private Label label10;
         private Button btnRetroceder;
+        private NumericUpDown nudStockVenta;
     }
 }
