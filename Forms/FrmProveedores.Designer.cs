@@ -175,7 +175,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = SystemColors.ControlLightLight;
-            label1.Location = new Point(51, 9);
+            label1.Location = new Point(51, 21);
             label1.Name = "label1";
             label1.Size = new Size(408, 35);
             label1.TabIndex = 23;
@@ -188,7 +188,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             dgvProveedores.Location = new Point(12, 835);
             dgvProveedores.Name = "dgvProveedores";
             dgvProveedores.RowHeadersWidth = 51;
-            dgvProveedores.Size = new Size(745, 87);
+            dgvProveedores.Size = new Size(745, 157);
             dgvProveedores.TabIndex = 41;
             // 
             // NombredelProveedor
@@ -318,6 +318,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmProveedores";
             Text = "Proveedores";
+            Load += FrmProveedores_Load;
             ((System.ComponentModel.ISupportInitialize)dgvProveedores).EndInit();
             ResumeLayout(false);
             PerformLayout();
