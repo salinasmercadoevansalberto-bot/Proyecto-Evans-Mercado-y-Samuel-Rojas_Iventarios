@@ -336,6 +336,7 @@ namespace Proyecto_Evans_Mercado_y_Samuel_Rojas_Iventarios
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmCompras";
             Text = "Compras";
+            Load += FrmCompras_Load;
             ((System.ComponentModel.ISupportInitialize)dgvDetalleCompra).EndInit();
             ResumeLayout(false);
             PerformLayout();
